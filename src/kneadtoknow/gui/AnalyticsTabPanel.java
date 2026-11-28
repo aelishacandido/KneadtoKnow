@@ -1,28 +1,132 @@
 package kneadtoknow.gui;
 
+import kneadtoknow.core.Inventory;
+import kneadtoknow.model.StockTransaction;
+
 import javax.swing.table.DefaultTableModel;
+
+import java.util.Map;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class AnalyticsTabPanel extends javax.swing.JPanel {
 
     /**
      * Creates new form AnalyticsTabPanel
      */
-    public AnalyticsTabPanel() {
-        initComponents();
-        setupAnalyticsTable();
-    }
+    
+    private Inventory inventory;
+    
+   public AnalyticsTabPanel() {
+
+    inventory = new Inventory();
+
+    initComponents();
+
+    setupAnalyticsTable();
+    loadAnalytics();
+    updateInventoryNotice();
+}
     
     private void setupAnalyticsTable() {
 
     DefaultTableModel model =
-        (DefaultTableModel) tblTable.getModel();
+        (DefaultTableModel) tblTopSelling.getModel();
 
     model.setColumnIdentifiers(new Object[]{
         "Rank",
+        "Product ID",
         "Product Name",
         "Units Sold"
     });
 }
+    private void loadAnalytics() {
+
+    DefaultTableModel model =
+            (DefaultTableModel) tblTopSelling.getModel();
+
+    model.setRowCount(0);
+
+    Map<String, Integer> salesMap =
+            new HashMap<>();
+
+    Map<String, String> nameMap =
+            new HashMap<>();
+
+    for (StockTransaction tx : inventory.getTransactions()) {
+
+        if ("POS_SALE".equalsIgnoreCase(tx.getType())) {
+
+            String productId = tx.getProductId();
+
+            salesMap.put(
+                    productId,
+                    salesMap.getOrDefault(productId, 0)
+                    + tx.getQuantityChanged()
+            );
+
+            nameMap.put(
+                    productId,
+                    tx.getProductName()
+            );
+        }
+    }
+
+    List<String> productIds =
+            new ArrayList<>(salesMap.keySet());
+
+    Collections.sort(
+            productIds,
+            (a, b) -> salesMap.get(b)
+            - salesMap.get(a)
+    );
+
+    int rank = 1;
+
+    for (String productId : productIds) {
+
+        model.addRow(new Object[]{
+            rank,
+            productId,
+            nameMap.get(productId),
+            salesMap.get(productId)
+        });
+
+        rank++;
+
+        if (rank > 10) {
+            break;
+        }
+    }
+}
+    
+    private void updateInventoryNotice() {
+
+    int lowStockCount =
+            inventory.countLowStockRecursive(0);
+
+    if (lowStockCount > 0) {
+
+        lblInventoryNotice.setText(
+            "Inventory Health Notice: "
+            + lowStockCount
+            + " item(s) currently require attention."
+        );
+
+    } else {
+
+        lblInventoryNotice.setText(
+            "Inventory Health Notice: All products are sufficiently stocked."
+        );
+    }
+}
+    
+    public void refreshAnalytics() {
+    loadAnalytics();
+    updateInventoryNotice();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,10 +141,10 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
+        lblTopSelling = new javax.swing.JLabel();
+        lblInventoryNotice = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblTable = new javax.swing.JTable();
-        jLabel3 = new javax.swing.JLabel();
+        tblTopSelling = new javax.swing.JTable();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -59,98 +163,105 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         setBorder(new javax.swing.border.LineBorder(new java.awt.Color(127, 85, 57), 3, true));
 
         jLabel1.setFont(new java.awt.Font("Bookman Old Style", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(127, 85, 57));
         jLabel1.setText("Analytics Dashboard");
 
         jPanel1.setLayout(new java.awt.CardLayout());
 
-        jLabel2.setBackground(new java.awt.Color(127, 85, 57));
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(245, 240, 230));
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setText("Summary of Top-N Best-Sellers and Performance");
-        jLabel2.setToolTipText("");
-        jLabel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jLabel2.setOpaque(true);
+        lblTopSelling.setBackground(new java.awt.Color(242, 166, 184));
+        lblTopSelling.setFont(new java.awt.Font("Bookman Old Style", 1, 12)); // NOI18N
+        lblTopSelling.setForeground(new java.awt.Color(127, 85, 57));
+        lblTopSelling.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTopSelling.setText("TOP SELLING PRODUCTS");
+        lblTopSelling.setToolTipText("");
+        lblTopSelling.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        lblTopSelling.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        lblTopSelling.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblTopSelling.setOpaque(true);
 
-        tblTable.setAutoCreateRowSorter(true);
-        tblTable.setBackground(new java.awt.Color(245, 240, 230));
-        tblTable.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(127, 85, 57), 2, true));
-        tblTable.setModel(new javax.swing.table.DefaultTableModel(
+        lblInventoryNotice.setBackground(new java.awt.Color(255, 255, 255));
+        lblInventoryNotice.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblInventoryNotice.setForeground(new java.awt.Color(127, 85, 57));
+        lblInventoryNotice.setText("Inventory Health Notice:");
+        lblInventoryNotice.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        lblInventoryNotice.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+
+        tblTopSelling.setAutoCreateRowSorter(true);
+        tblTopSelling.setBackground(new java.awt.Color(245, 240, 230));
+        tblTopSelling.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        tblTopSelling.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Rank", "Product Name", "Units Sold"
+                "Rank", "Product ID", "Product Name", "Units Sold"
             }
         ));
-        tblTable.setName("tblTable"); // NOI18N
-        jScrollPane1.setViewportView(tblTable);
-
-        jLabel3.setBackground(new java.awt.Color(127, 85, 57));
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(245, 240, 230));
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("Inventory Health Notice");
-        jLabel3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        jLabel3.setOpaque(true);
+        tblTopSelling.setSelectionBackground(new java.awt.Color(98, 148, 196));
+        tblTopSelling.setShowGrid(true);
+        tblTopSelling.setShowHorizontalLines(true);
+        tblTopSelling.setShowVerticalLines(true);
+        jScrollPane1.setViewportView(tblTopSelling);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(210, 210, 210))
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 590, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap())
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(150, 150, 150))))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(286, 286, 286)
+                .addComponent(lblTopSelling, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE)
+                .addGap(305, 305, 305))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1)
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(lblInventoryNotice)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(jLabel1)
-                .addGap(25, 25, 25)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblTopSelling, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
+                .addGap(28, 28, 28)
+                .addComponent(lblInventoryNotice)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap())
         );
+
+        getAccessibleContext().setAccessibleName("");
+        getAccessibleContext().setAccessibleDescription("");
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTable tblTable;
+    private javax.swing.JLabel lblInventoryNotice;
+    private javax.swing.JLabel lblTopSelling;
+    private javax.swing.JTable tblTopSelling;
     // End of variables declaration//GEN-END:variables
 }

@@ -21,6 +21,9 @@ public class InventoryGUI extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
+    InventoryPanel.add(new InventoryTabPanel(),java.awt.BorderLayout.CENTER);
+    
+    PosPanel.setLayout(new java.awt.BorderLayout());
     private void onLoginSuccess() {
         Inventory activeInventory = (this.inventory != null) ? this.inventory : new Inventory();
         InventoryGUI inventoryGUI = new InventoryGUI(activeInventory);
@@ -40,8 +43,8 @@ public class InventoryGUI extends javax.swing.JFrame {
         InventoryPanel.setLayout(new java.awt.BorderLayout());
         InventoryPanel.add(new InventoryTabPanel(), java.awt.BorderLayout.CENTER);
 
-        PosPanel.setLayout(new java.awt.BorderLayout());
-        PosPanel.add(new POSTabPanel(), java.awt.BorderLayout.CENTER);
+    AnalyticsPanel.add(new AnalyticsTabPanel(),java.awt.BorderLayout.CENTER);
+
 
         ReportsPanel.setLayout(new java.awt.BorderLayout());
         reportsTabPanel = new ReportsTabPanel();
