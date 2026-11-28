@@ -3,8 +3,17 @@ package kneadtoknow.gui;
 import kneadtoknow.core.Inventory;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+import javax.swing.RowFilter;
+import kneadtoknow.model.Product;
+import kneadtoknow.model.RawIngredient;
+import kneadtoknow.model.BakingTools;
+import kneadtoknow.model.PackagingItems;
+import kneadtoknow.model.Supplier;
+import kneadtoknow.exception.InvalidInputException;
 
 public class InventoryTabPanel extends javax.swing.JPanel {
+    
+    private TableRowSorter<DefaultTableModel> sorter;
     private Inventory inventory;
     /**
      * Creates new form InventoryTabPanel
@@ -14,10 +23,27 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         
         DefaultTableModel model =(DefaultTableModel) tblProducts.getModel();
         
-        model.addRow(new Object[]{"ING-001","Flour","Raw Ingredient",1840.25,25,"In Stock"});
-        
         inventory = new Inventory();
+        
+        loadProductsToTable();
+        
+        sorter = new TableRowSorter<>(
+        (DefaultTableModel) tblProducts.getModel());
+
+        tblProducts.setRowSorter(sorter);
+    
     }
+    private void loadProductsToTable() {
+
+    DefaultTableModel model = (DefaultTableModel) tblProducts.getModel();
+
+    model.setRowCount(0);
+
+    for (Product p : inventory.getProducts()) {
+
+        model.addRow(new Object[]{p.getId(),p.getName(),p.getCategory(),p.getUnitPrice(),p.getQuantity(),p.getAlertStatus()});
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -49,6 +75,8 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         btnStockOut = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 204, 204));
+        setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(114, 92, 63), 2));
+        setLayout(new java.awt.BorderLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 204, 204));
 
@@ -71,6 +99,7 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
         cmbCategory.setBackground(new java.awt.Color(245, 240, 230));
         cmbCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Categories", "Raw Ingredients", "Packaging Items", "Baking Tools" }));
+        cmbCategory.addActionListener(this::cmbCategoryActionPerformed);
 
         jLabel4.setText("Status");
 
@@ -154,38 +183,42 @@ public class InventoryTabPanel extends javax.swing.JPanel {
                         .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                        .addComponent(btnStockIn, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnStockIn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnStockOut, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel5)
+                                .addComponent(jLabel5))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSearch)
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(cmbSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel1)
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                    .addComponent(jLabel2)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(btnSearch)
-                                    .addGap(46, 46, 46)
-                                    .addComponent(jLabel3)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(cmbCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addContainerGap(36, Short.MAX_VALUE))))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cmbCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(45, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -207,16 +240,17 @@ public class InventoryTabPanel extends javax.swing.JPanel {
                     .addComponent(cmbSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 167, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 143, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(btnEdit, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnStockOut, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnStockIn, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnStockIn, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(10, 10, 10))
         );
 
@@ -233,77 +267,64 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         btnStockIn.getAccessibleContext().setAccessibleName("btnStockIn");
         btnStockOut.getAccessibleContext().setAccessibleName("btnStockOut");
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
+        add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
     private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
-         String selectedStatus = cmbStatus.getSelectedItem().toString();
 
-    for (int i = 0; i < tblProducts.getRowCount(); i++) {
+    String selected = cmbStatus.getSelectedItem().toString();
 
-        String status = tblProducts.getValueAt(i, 5).toString();
+    if(selected.equals("All Status")) {
 
-        if (status.equals(selectedStatus)) {
+        sorter.setRowFilter(null);
 
-            tblProducts.setRowSelectionInterval(i, i);
+    } else {
 
-            tblProducts.scrollRectToVisible(tblProducts.getCellRect(i, 0, true));
+        sorter.setRowFilter(RowFilter.regexFilter("^" + selected + "$",5));
+    }
 
-            return;
-        }
-}
     }//GEN-LAST:event_cmbStatusActionPerformed
 
     private void cmbSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSortActionPerformed
-        TableRowSorter<DefaultTableModel> sorter =new TableRowSorter<>((DefaultTableModel) tblProducts.getModel());
+        String selected = cmbSort.getSelectedItem().toString();
 
-    tblProducts.setRowSorter(sorter);
+        switch (selected) {
+            case "Name Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(1,javax.swing.SortOrder.ASCENDING)));
+            case "Name Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(1,javax.swing.SortOrder.DESCENDING)));
+            case "Price Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(3,javax.swing.SortOrder.ASCENDING)));
+            case "Price Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(3,javax.swing.SortOrder.DESCENDING)));
+            case "Quantity Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(5,javax.swing.SortOrder.ASCENDING)));
+            case "Quantity Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(5,javax.swing.SortOrder.DESCENDING)));
+            default -> {
+            }
+        }
 
-    String selected = cmbSort.getSelectedItem().toString();
-
-    if (selected.equals("Name Asc")) {
-
-        sorter.toggleSortOrder(1);
-
-    } else if (selected.equals("Name Desc")) {
-
-        sorter.toggleSortOrder(1);
-        sorter.toggleSortOrder(1);
-}
     }//GEN-LAST:event_cmbSortActionPerformed
 
     private void btnStockInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStockInActionPerformed
+
+
     int row = tblProducts.getSelectedRow();
 
     if(row >= 0){
 
-    DefaultTableModel model =(DefaultTableModel) tblProducts.getModel();
+        String id =
+            tblProducts.getValueAt(row,0).toString();
 
-    int qty = Integer.parseInt(model.getValueAt(row,4).toString());
+        try {
 
-    qty++;
+            inventory.stockIn(id,1);
 
-    model.setValueAt(qty,row,4);
+            loadProductsToTable();
 
-    if(qty < 10)
-        model.setValueAt(
-            "Low Stock",row,5);
-    else
-        model.setValueAt(
-            "In Stock",row,5);
-}       
+        } catch(Exception ex){
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    ex.getMessage()
+            );
+        }
+    }
     }//GEN-LAST:event_btnStockInActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
@@ -311,57 +332,75 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
         if(row >= 0){
 
-    DefaultTableModel model =(DefaultTableModel) tblProducts.getModel();
+    String id = tblProducts.getValueAt(row,0).toString();
 
-    model.removeRow(row);
+    try {
+        inventory.deleteProduct(id);
+        loadProductsToTable();
+
+    } catch(Exception ex){
+
+        javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage());
+    }
 
 }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-        String id = javax.swing.JOptionPane.showInputDialog(this,"Enter Product ID:");
+         try {String category = cmbCategory.getSelectedItem().toString();
 
-    if (id == null || id.trim().isEmpty()) {
-        return;
+        String id = javax.swing.JOptionPane.showInputDialog(this,"Product ID:");
+
+        String name = javax.swing.JOptionPane.showInputDialog(this,"Product Name:");
+
+        double price = Double.parseDouble(javax.swing.JOptionPane.showInputDialog(this,"Unit Price:"));
+
+        int qty = Integer.parseInt(javax.swing.JOptionPane.showInputDialog(this,"Quantity:"));
+
+        int reorderLevel = Integer.parseInt(javax.swing.JOptionPane.showInputDialog(this,"Reorder Level:"));
+
+        Supplier supplier = null;
+
+        Product product;
+
+             switch (category) {
+                 case "Raw Ingredients" -> {
+                     String unit = javax.swing.JOptionPane.showInputDialog(this,"Unit of Measure:");
+                     String expiration = javax.swing.JOptionPane.showInputDialog(this,"Expiration Date (YYYY-MM-DD):");
+                     product = new RawIngredient(id,name,price,qty,reorderLevel,supplier,unit,expiration);
+                 }
+                 case "Packaging Items" -> {
+                     String dimensions = javax.swing.JOptionPane.showInputDialog(this,"Dimensions:");
+                     int piecesPerPack = Integer.parseInt(javax.swing.JOptionPane.showInputDialog(this,"Pieces Per Pack:"));
+                     product = new PackagingItems(id,name,price,qty,reorderLevel,supplier,dimensions,piecesPerPack);
+                 }
+                 default -> {
+                     int warrantyMonths = Integer.parseInt(javax.swing.JOptionPane.showInputDialog(this,"Warranty Months:"));
+
+                     product = new BakingTools(id,name,price,qty,reorderLevel,supplier,warrantyMonths);
+                 }
+             }
+
+        inventory.addProduct(product);
+
+        loadProductsToTable();
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Product added successfully!"
+        );
+
+    } catch (InvalidInputException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage());
+
+    } catch (NumberFormatException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this,"Please enter valid numeric values.");
+        
+    } catch (Exception ex) {
+
+        javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage());
     }
 
-    String name = javax.swing.JOptionPane.showInputDialog(this,"Enter Product Name:");
-
-    if (name == null || name.trim().isEmpty()) {
-        return;
-    }
-
-    String category = javax.swing.JOptionPane.showInputDialog(this,"Enter Category\n(Raw Ingredient / Packaging Item / Baking Tool):");
-
-    if (category == null || category.trim().isEmpty()) {
-        return;
-    }
-
-    String priceInput = javax.swing.JOptionPane.showInputDialog(this,"Enter Price:");
-
-    String qtyInput = javax.swing.JOptionPane.showInputDialog(this,"Enter Quantity:");
-
-    try {
-
-        double price = Double.parseDouble(priceInput);
-        int qty = Integer.parseInt(qtyInput);
-
-        String status;
-
-        if (qty < 10) {
-            status = "Low Stock";
-        } else {
-            status = "In Stock";
-        }
-
-        DefaultTableModel model = (DefaultTableModel) tblProducts.getModel();
-
-        model.addRow(new Object[]{id,name,category,price,qty,status});
-
-    } catch (NumberFormatException e) {
-
-        javax.swing.JOptionPane.showMessageDialog(this,"Invalid price or quantity.");
- }
                
     }//GEN-LAST:event_btnAddActionPerformed
 
@@ -377,26 +416,22 @@ public class InventoryTabPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnResetActionPerformed
 
     private void btnStockOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStockOutActionPerformed
-        int row = tblProducts.getSelectedRow();
 
-        if(row >= 0){
+    int row = tblProducts.getSelectedRow();
 
-        DefaultTableModel model =(DefaultTableModel) tblProducts.getModel();
+    if(row >= 0){
 
-    int qty = Integer.parseInt(model.getValueAt(row,4).toString());
+        String id = tblProducts.getValueAt(row,0).toString();
 
-    if(qty > 0){
-        qty--;
-    }
+        try {
+            inventory.stockOut(id,1,"MANUAL_STOCK_OUT");
 
-    model.setValueAt(qty,row,4);
+            loadProductsToTable();
 
-    if(qty < 10)
-        model.setValueAt(
-            "Low Stock",row,5);
-    else
-        model.setValueAt(
-            "In Stock",row,5);
+        } catch(Exception ex){
+
+            javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage());
+        }
 }
     }//GEN-LAST:event_btnStockOutActionPerformed
 
@@ -420,31 +455,33 @@ public class InventoryTabPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnEditActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-    String searchText = txtSearch.getText().trim().toLowerCase();
 
-    for (int i = 0; i < tblProducts.getRowCount(); i++) {
+    String text = txtSearch.getText().trim();
 
-        String productName = tblProducts.getValueAt(i, 1).toString().toLowerCase();
-
-        if (productName.contains(searchText)) {
-
-            tblProducts.setRowSelectionInterval(i, i);
-
-            tblProducts.scrollRectToVisible(
-                tblProducts.getCellRect(i, 0, true)
-            );
-
-            return;
-        }
+    if(text.isEmpty()) {
+        sorter.setRowFilter(null);
+    } else {
+        sorter.setRowFilter(RowFilter.regexFilter("(?i)" + text,1));
     }
-
+     if(tblProducts.getRowCount() == 0) {
     javax.swing.JOptionPane.showMessageDialog(this,"Product not found.");
     }//GEN-LAST:event_btnSearchActionPerformed
-
+}
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
         btnSearchActionPerformed(evt);
         
     }//GEN-LAST:event_txtSearchActionPerformed
+
+    private void cmbCategoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCategoryActionPerformed
+        String selected = cmbCategory.getSelectedItem().toString();
+
+    if(selected.equals("All Categories")) {
+        sorter.setRowFilter(null);
+    } else {
+        sorter.setRowFilter(RowFilter.regexFilter(selected,2));
+    }
+
+    }//GEN-LAST:event_cmbCategoryActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
