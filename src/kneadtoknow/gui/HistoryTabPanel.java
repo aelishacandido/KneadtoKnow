@@ -206,11 +206,8 @@ public class HistoryTabPanel extends javax.swing.JPanel {
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 222, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnUndo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-<<<<<<< Updated upstream
-                .addGap(19, 19, 19))
-=======
+
                 .addContainerGap(17, Short.MAX_VALUE))
->>>>>>> Stashed changes
         );
     }// </editor-fold>//GEN-END:initComponents
 

@@ -98,11 +98,9 @@
               </Group>
               <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
               <Component id="btnUndo" min="-2" pref="24" max="-2" attributes="0"/>
-<<<<<<< Updated upstream
-              <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
-=======
+
               <EmptySpace pref="17" max="32767" attributes="0"/>
->>>>>>> Stashed changes
+
           </Group>
       </Group>
     </DimensionLayout>
