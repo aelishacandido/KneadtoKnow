@@ -103,8 +103,9 @@ public class HistoryTabPanel extends javax.swing.JPanel {
         txtLabel.setText("Transaction History");
 
         txtField.setForeground(new java.awt.Color(127, 85, 57));
-        txtField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtField.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtField.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtField.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
         txtField.setName("txtSearch"); // NOI18N
         txtField.addActionListener(this::txtFieldActionPerformed);
 
@@ -184,7 +185,7 @@ public class HistoryTabPanel extends javax.swing.JPanel {
                         .addGap(0, 0, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
                 .addGap(196, 196, 196)
-                .addComponent(btnUndo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnUndo, javax.swing.GroupLayout.DEFAULT_SIZE, 168, Short.MAX_VALUE)
                 .addGap(196, 196, 196))
         );
         layout.setVerticalGroup(
@@ -203,11 +204,10 @@ public class HistoryTabPanel extends javax.swing.JPanel {
                             .addComponent(txtSort)
                             .addComponent(cmbSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 222, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnUndo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
