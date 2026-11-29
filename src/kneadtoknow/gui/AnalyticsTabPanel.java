@@ -19,16 +19,17 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
     
     private Inventory inventory;
     
-   public AnalyticsTabPanel() {
+    public AnalyticsTabPanel(Inventory inventory) {
 
-    inventory = new Inventory();
+        this.inventory = inventory;
 
-    initComponents();
+        initComponents();
 
-    setupAnalyticsTable();
-    loadAnalytics();
-    updateInventoryNotice();
-}
+        setupAnalyticsTable();
+        loadAnalytics();
+        updateInventoryNotice();
+    }
+
     
     private void setupAnalyticsTable() {
 
@@ -104,8 +105,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
     
     private void updateInventoryNotice() {
 
-    int lowStockCount =
-            inventory.countLowStockRecursive(0);
+    int lowStockCount = inventory.countLowStockRecursive(0);
 
     if (lowStockCount > 0) {
 
@@ -181,7 +181,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
 
         lblInventoryNotice.setBackground(new java.awt.Color(255, 255, 255));
         lblInventoryNotice.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblInventoryNotice.setForeground(new java.awt.Color(127, 85, 57));
+        lblInventoryNotice.setForeground(new java.awt.Color(219, 98, 110));
         lblInventoryNotice.setText("Inventory Health Notice:");
         lblInventoryNotice.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         lblInventoryNotice.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -189,6 +189,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         tblTopSelling.setAutoCreateRowSorter(true);
         tblTopSelling.setBackground(new java.awt.Color(245, 240, 230));
         tblTopSelling.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        tblTopSelling.setFont(new java.awt.Font("Baskerville Old Face", 0, 12)); // NOI18N
         tblTopSelling.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -203,8 +204,6 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         ));
         tblTopSelling.setSelectionBackground(new java.awt.Color(98, 148, 196));
         tblTopSelling.setShowGrid(true);
-        tblTopSelling.setShowHorizontalLines(true);
-        tblTopSelling.setShowVerticalLines(true);
         jScrollPane1.setViewportView(tblTopSelling);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
