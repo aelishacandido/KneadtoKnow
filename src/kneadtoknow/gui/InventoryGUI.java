@@ -11,6 +11,7 @@ public class InventoryGUI extends javax.swing.JFrame {
     private User currentUser;
     private InventoryTabPanel inventoryTabPanel;
     private ReportsTabPanel reportsTabPanel;
+    private AnalyticsTabPanel analyticsTabPanel;
 
     public InventoryGUI() {
         this(new Inventory(), null);
@@ -51,7 +52,8 @@ public class InventoryGUI extends javax.swing.JFrame {
         HistoryPanel.add(new HistoryTabPanel(), java.awt.BorderLayout.CENTER);
 
         AnalyticsPanel.setLayout(new java.awt.BorderLayout());
-        AnalyticsPanel.add(new AnalyticsTabPanel(), java.awt.BorderLayout.CENTER);
+        analyticsTabPanel = new AnalyticsTabPanel(this.inventory);
+        AnalyticsPanel.add(analyticsTabPanel,java.awt.BorderLayout.CENTER);;
 
         jTabbedPane1.addChangeListener(e -> {
             int selectedIndex = jTabbedPane1.getSelectedIndex();
@@ -62,9 +64,11 @@ public class InventoryGUI extends javax.swing.JFrame {
                 } else if ("Reports".equals(title)) {
                     reportsTabPanel.refreshSuppliers();
                     reportsTabPanel.refreshSummaryView();
+                } else if ("Analytics".equals(title)) {
+                    analyticsTabPanel.refreshAnalytics();
                 }
             }
-        });
+            });
     }
 
     @SuppressWarnings("unchecked")
