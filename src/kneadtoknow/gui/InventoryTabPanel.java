@@ -26,15 +26,29 @@ public class InventoryTabPanel extends javax.swing.JPanel {
     initComponents();
 
     this.currentUser = user;
-
     inventory = new Inventory();
 
+    // Typed model so numbers sort numerically instead of as text
+    DefaultTableModel model = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{"ID", "NAME", "CATEGORY", "PRICE", "QTY", "STATUS"}) {
+        @Override
+        public Class<?> getColumnClass(int columnIndex) {
+            return switch (columnIndex) {
+                case 3 -> Double.class;   // PRICE
+                case 4 -> Integer.class;  // QTY
+                default -> String.class;
+            };
+        }
+    };
+    tblProducts.setModel(model);
+
+    sorter = new TableRowSorter<>(model);
+    tblProducts.setRowSorter(sorter);
+
     loadProductsToTable();
-
     configureAccess();
-
-    sorter = new TableRowSorter<>((DefaultTableModel) tblProducts.getModel());
-
+    applySort();   
     tblProducts.setRowSorter(sorter);
 }
     private void applyFilters() {
@@ -57,6 +71,9 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
         filters.add(RowFilter.regexFilter("^IN stock$",5));
     }
+    /*if (!text.isEmpty() && !text.equals("Search product")) {
+        filters.add(RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(text), 1));
+    }*/
     sorter.setRowFilter(
         RowFilter.andFilter(filters)
     );
@@ -312,20 +329,25 @@ public class InventoryTabPanel extends javax.swing.JPanel {
     applyFilters();
 
     }//GEN-LAST:event_cmbStatusActionPerformed
+    private void applySort() {
+    String selected = cmbSort.getSelectedItem().toString();
 
+    int column;
+    javax.swing.SortOrder order;
+
+    switch (selected) {
+        case "Name Desc"     -> { column = 1; order = javax.swing.SortOrder.DESCENDING; }
+        case "Price Asc"     -> { column = 3; order = javax.swing.SortOrder.ASCENDING; }
+        case "Price Desc"    -> { column = 3; order = javax.swing.SortOrder.DESCENDING; }
+        case "Quantity Asc"  -> { column = 4; order = javax.swing.SortOrder.ASCENDING; }
+        case "Quantity Desc" -> { column = 4; order = javax.swing.SortOrder.DESCENDING; }
+        default              -> { column = 1; order = javax.swing.SortOrder.ASCENDING; } // Name Asc
+    }
+
+    sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(column, order)));
+}
     private void cmbSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSortActionPerformed
-        String selected = cmbSort.getSelectedItem().toString();
-
-        switch (selected) {
-            case "Name Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(1,javax.swing.SortOrder.ASCENDING)));
-            case "Name Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(1,javax.swing.SortOrder.DESCENDING)));
-            case "Price Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(3,javax.swing.SortOrder.ASCENDING)));
-            case "Price Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(3,javax.swing.SortOrder.DESCENDING)));
-            case "Quantity Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(4,javax.swing.SortOrder.ASCENDING)));
-            case "Quantity Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(4,javax.swing.SortOrder.DESCENDING)));
-            default -> {
-            }
-        }
+        applySort();
 
     }//GEN-LAST:event_cmbSortActionPerformed
 
