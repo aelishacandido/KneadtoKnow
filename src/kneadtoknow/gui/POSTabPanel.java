@@ -29,6 +29,7 @@ public class POSTabPanel extends javax.swing.JPanel {
     private final List<CartItem> cart = new ArrayList<>();
 
     private static class CartItem {
+
         final Product product;
         int quantity;
 
@@ -44,19 +45,30 @@ public class POSTabPanel extends javax.swing.JPanel {
 
     public POSTabPanel() {
         initComponents();
+        this.inventory = new Inventory();
         setupPOSControls();
+        refreshCatalogTable();
+        recalculateTotals();
     }
 
     public POSTabPanel(Inventory inventory) {
         initComponents();
-        this.inventory = inventory;
+        if (inventory != null) {
+            this.inventory = inventory;
+        } else {
+            this.inventory = new Inventory();
+        }
         setupPOSControls();
         refreshCatalogTable();
         recalculateTotals();
     }
 
     public void setInventory(Inventory inventory) {
-        this.inventory = inventory;
+        if (inventory != null) {
+            this.inventory = inventory;
+        } else {
+            this.inventory = new Inventory();
+        }
         refreshCatalogTable();
         recalculateTotals();
     }
@@ -72,18 +84,40 @@ public class POSTabPanel extends javax.swing.JPanel {
         jTextArea1.setFont(new Font("Monospaced", Font.PLAIN, 12));
 
         txtSearch.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e) { refreshCatalogTable(); }
-            @Override public void removeUpdate(DocumentEvent e) { refreshCatalogTable(); }
-            @Override public void changedUpdate(DocumentEvent e) { refreshCatalogTable(); }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                refreshCatalogTable();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                refreshCatalogTable();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                refreshCatalogTable();
+            }
         });
 
         cmbCategory.addActionListener(e -> refreshCatalogTable());
         chkLoyaltyDiscount.addActionListener(e -> recalculateTotals());
 
         txtCashTendered.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e) { updateChangeDisplay(); }
-            @Override public void removeUpdate(DocumentEvent e) { updateChangeDisplay(); }
-            @Override public void changedUpdate(DocumentEvent e) { updateChangeDisplay(); }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updateChangeDisplay();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updateChangeDisplay();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updateChangeDisplay();
+            }
         });
 
         btnClear.addActionListener(this::btnClearActionPerformed);
@@ -96,7 +130,9 @@ public class POSTabPanel extends javax.swing.JPanel {
     }
 
     public void refreshCatalogTable() {
-        if (inventory == null) return;
+        if (inventory == null) {
+            return;
+        }
 
         DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
@@ -106,12 +142,16 @@ public class POSTabPanel extends javax.swing.JPanel {
                 ? cmbCategory.getSelectedItem().toString() : "All";
 
         for (Product p : inventory.getAllProducts()) {
-            if (!matchesCategory(p, selectedCat)) continue;
+            if (!matchesCategory(p, selectedCat)) {
+                continue;
+            }
 
             boolean matchesQuery = query.isEmpty()
                     || p.getId().toLowerCase().contains(query)
                     || p.getName().toLowerCase().contains(query);
-            if (!matchesQuery) continue;
+            if (!matchesQuery) {
+                continue;
+            }
 
             model.addRow(new Object[]{
                 p.getId(),
@@ -222,7 +262,9 @@ public class POSTabPanel extends javax.swing.JPanel {
     }
 
     private void btnAddToCartActionPerformed(java.awt.event.ActionEvent evt) {
-        if (inventory == null) return;
+        if (inventory == null) {
+            return;
+        }
 
         int selectedRow = jTable1.getSelectedRow();
         if (selectedRow < 0) {
@@ -293,7 +335,9 @@ public class POSTabPanel extends javax.swing.JPanel {
     }
 
     private void btnCheckoutActionPerformed(java.awt.event.ActionEvent evt) {
-        if (inventory == null) return;
+        if (inventory == null) {
+            return;
+        }
 
         if (cart.isEmpty()) {
             lblStatus.setText("Cart is empty. Add items before checking out.");
@@ -878,8 +922,8 @@ public class POSTabPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(640, Short.MAX_VALUE))
+                .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 551, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(262, Short.MAX_VALUE))
         );
         pnlStatusLayout.setVerticalGroup(
             pnlStatusLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

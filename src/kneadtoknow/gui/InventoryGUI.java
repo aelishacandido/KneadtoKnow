@@ -8,43 +8,39 @@ public class InventoryGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InventoryGUI.class.getName());
 
     private final Inventory inventory;
+    private User currentUser;
+    private InventoryTabPanel inventoryTabPanel;
     private ReportsTabPanel reportsTabPanel;
 
     public InventoryGUI() {
-        this(new Inventory());
+        this(new Inventory(), null);
     }
 
     public InventoryGUI(Inventory inventory) {
+        this(inventory, null);
+    }
+
+    public InventoryGUI(Inventory inventory, User user) {
         this.inventory = (inventory != null) ? inventory : new Inventory();
+        this.currentUser = user;
         initComponents();
         initTabPanels();
         setLocationRelativeTo(null);
     }
 
-    InventoryPanel.add(new InventoryTabPanel(),java.awt.BorderLayout.CENTER);
-    
-    PosPanel.setLayout(new java.awt.BorderLayout());
-    private void onLoginSuccess() {
-        Inventory activeInventory = (this.inventory != null) ? this.inventory : new Inventory();
-        InventoryGUI inventoryGUI = new InventoryGUI(activeInventory);
-        inventoryGUI.setLocationRelativeTo(null);
-        inventoryGUI.setVisible(true);
-        this.dispose();
-    }
-
-    private User currentUser;
-
-    public InventoryGUI(Inventory inventory, User user) {
-        this(inventory);
-        this.currentUser = user;
+    public User getCurrentUser() {
+        return currentUser;
     }
 
     private void initTabPanels() {
         InventoryPanel.setLayout(new java.awt.BorderLayout());
-        InventoryPanel.add(new InventoryTabPanel(), java.awt.BorderLayout.CENTER);
+        inventoryTabPanel = new InventoryTabPanel();
+        InventoryPanel.add(inventoryTabPanel, java.awt.BorderLayout.CENTER);
 
-    AnalyticsPanel.add(new AnalyticsTabPanel(),java.awt.BorderLayout.CENTER);
-
+        PosPanel.setLayout(new java.awt.BorderLayout());
+        POSTabPanel posTabPanel = new POSTabPanel();
+        posTabPanel.setInventory(this.inventory);
+        PosPanel.add(posTabPanel, java.awt.BorderLayout.CENTER);
 
         ReportsPanel.setLayout(new java.awt.BorderLayout());
         reportsTabPanel = new ReportsTabPanel();
@@ -59,9 +55,14 @@ public class InventoryGUI extends javax.swing.JFrame {
 
         jTabbedPane1.addChangeListener(e -> {
             int selectedIndex = jTabbedPane1.getSelectedIndex();
-            if (selectedIndex >= 0 && "Reports".equals(jTabbedPane1.getTitleAt(selectedIndex))) {
-                reportsTabPanel.refreshSuppliers();
-                reportsTabPanel.refreshSummaryView();
+            if (selectedIndex >= 0) {
+                String title = jTabbedPane1.getTitleAt(selectedIndex);
+                if ("POS".equals(title)) {
+                    posTabPanel.refreshCatalogTable();
+                } else if ("Reports".equals(title)) {
+                    reportsTabPanel.refreshSuppliers();
+                    reportsTabPanel.refreshSummaryView();
+                }
             }
         });
     }
