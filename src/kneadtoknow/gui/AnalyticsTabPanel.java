@@ -75,14 +75,9 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         }
     }
 
-    List<String> productIds =
-            new ArrayList<>(salesMap.keySet());
+    List<String> productIds = new ArrayList<>(salesMap.keySet());
 
-    Collections.sort(
-            productIds,
-            (a, b) -> salesMap.get(b)
-            - salesMap.get(a)
-    );
+    Collections.sort(productIds, (a, b) -> salesMap.get(b) - salesMap.get(a));
 
     int rank = 1;
 
@@ -110,7 +105,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
     if (lowStockCount > 0) {
 
         lblInventoryNotice.setText(
-            "Inventory Health Notice: "
+            "[!!!] Inventory Health Notice: "
             + lowStockCount
             + " item(s) currently require attention."
         );
@@ -118,7 +113,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
     } else {
 
         lblInventoryNotice.setText(
-            "Inventory Health Notice: All products are sufficiently stocked."
+            "[<3] Inventory Health Notice: All products are sufficiently stocked."
         );
     }
 }
@@ -169,7 +164,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         jPanel1.setLayout(new java.awt.CardLayout());
 
         lblTopSelling.setBackground(new java.awt.Color(242, 166, 184));
-        lblTopSelling.setFont(new java.awt.Font("Bookman Old Style", 1, 12)); // NOI18N
+        lblTopSelling.setFont(new java.awt.Font("Bookman Old Style", 1, 14)); // NOI18N
         lblTopSelling.setForeground(new java.awt.Color(127, 85, 57));
         lblTopSelling.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTopSelling.setText("TOP SELLING PRODUCTS");
@@ -180,7 +175,7 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
         lblTopSelling.setOpaque(true);
 
         lblInventoryNotice.setBackground(new java.awt.Color(255, 255, 255));
-        lblInventoryNotice.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblInventoryNotice.setFont(new java.awt.Font("Bookman Old Style", 1, 14)); // NOI18N
         lblInventoryNotice.setForeground(new java.awt.Color(219, 98, 110));
         lblInventoryNotice.setText("Inventory Health Notice:");
         lblInventoryNotice.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -196,6 +191,26 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
                 {null, null, null, null},
                 {null, null, null, null},
                 {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
                 {null, null, null, null}
             },
             new String [] {
@@ -203,7 +218,9 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
             }
         ));
         tblTopSelling.setSelectionBackground(new java.awt.Color(98, 148, 196));
-        tblTopSelling.setShowGrid(true);
+        tblTopSelling.setShowGrid(false);
+        tblTopSelling.setShowHorizontalLines(false);
+        tblTopSelling.setShowVerticalLines(false);
         jScrollPane1.setViewportView(tblTopSelling);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -221,14 +238,14 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
                         .addGap(0, 0, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
                 .addGap(286, 286, 286)
-                .addComponent(lblTopSelling, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE)
+                .addComponent(lblTopSelling, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(305, 305, 305))
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jScrollPane1)
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
+                .addGap(15, 15, 15)
                 .addComponent(lblInventoryNotice)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -240,10 +257,10 @@ public class AnalyticsTabPanel extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(lblTopSelling, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
-                .addGap(28, 28, 28)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 149, Short.MAX_VALUE)
+                .addGap(26, 26, 26)
                 .addComponent(lblInventoryNotice)
-                .addGap(18, 18, 18)
+                .addGap(20, 20, 20)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
