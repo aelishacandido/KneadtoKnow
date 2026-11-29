@@ -57,6 +57,9 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
         filters.add(RowFilter.regexFilter("^IN stock$",5));
     }
+    /*if (!text.isEmpty() && !text.equals("Search product")) {
+        filters.add(RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(text), 1));
+    }*/
     sorter.setRowFilter(
         RowFilter.andFilter(filters)
     );

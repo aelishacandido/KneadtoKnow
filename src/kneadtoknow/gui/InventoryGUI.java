@@ -34,7 +34,7 @@ public class InventoryGUI extends javax.swing.JFrame {
 
     private void initTabPanels() {
         InventoryPanel.setLayout(new java.awt.BorderLayout());
-        inventoryTabPanel = new InventoryTabPanel();
+        inventoryTabPanel = new InventoryTabPanel(currentUser);
         InventoryPanel.add(inventoryTabPanel, java.awt.BorderLayout.CENTER);
 
         PosPanel.setLayout(new java.awt.BorderLayout());
@@ -51,7 +51,7 @@ public class InventoryGUI extends javax.swing.JFrame {
         HistoryPanel.add(new HistoryTabPanel(), java.awt.BorderLayout.CENTER);
 
         AnalyticsPanel.setLayout(new java.awt.BorderLayout());
-        AnalyticsPanel.add(new AnalyticsTabPanel(), java.awt.BorderLayout.CENTER);
+        AnalyticsPanel.add(new AnalyticsTabPanel(this.inventory), java.awt.BorderLayout.CENTER);
 
         jTabbedPane1.addChangeListener(e -> {
             int selectedIndex = jTabbedPane1.getSelectedIndex();

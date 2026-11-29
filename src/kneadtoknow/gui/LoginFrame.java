@@ -55,7 +55,7 @@ public class LoginFrame extends javax.swing.JFrame {
 
     JOptionPane.showMessageDialog(this,"Welcome, " + user.getUsername() + "!\n"+ "Role: " + user.getRoleName(),"Login Successful",JOptionPane.INFORMATION_MESSAGE);
 
-    InventoryGUI gui = new InventoryGUI(user);
+    InventoryGUI gui = new InventoryGUI(this.inventory, user);
 
     gui.setVisible(true);
 
