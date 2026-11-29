@@ -31,8 +31,36 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         (DefaultTableModel) tblProducts.getModel());
 
         tblProducts.setRowSorter(sorter);
+        
+    sorter.setComparator(3,(o1, o2) -> Double.compare(Double.parseDouble(o1.toString()),Double.parseDouble(o2.toString())));
+
+    sorter.setComparator(4,(o1, o2) -> Integer.compare(Integer.parseInt(o1.toString()),Integer.parseInt(o2.toString())));
     
     }
+    private void applyFilters() {
+
+    java.util.List<RowFilter<Object,Object>> filters = new java.util.ArrayList<>();
+
+    String category = cmbCategory.getSelectedItem().toString();
+
+    String status = cmbStatus.getSelectedItem().toString();
+
+    if(!category.equals("All Categories")) {
+        filters.add(RowFilter.regexFilter("^" + category + "$",2));
+    }
+
+    if(status.equals("Low Stock")) {
+
+        filters.add(RowFilter.regexFilter("^LOW stock$",5));
+
+    } else if(status.equals("In Stock")) {
+
+        filters.add(RowFilter.regexFilter("^IN stock$",5));
+    }
+    sorter.setRowFilter(
+        RowFilter.andFilter(filters)
+    );
+}
     private void loadProductsToTable() {
 
     DefaultTableModel model = (DefaultTableModel) tblProducts.getModel();
@@ -98,13 +126,13 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         jLabel3.setText("Category:");
 
         cmbCategory.setBackground(new java.awt.Color(245, 240, 230));
-        cmbCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Categories", "Raw Ingredients", "Packaging Items", "Baking Tools" }));
+        cmbCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Categories", "Raw Ingredient", "Packaging Item", "Baking Tool" }));
         cmbCategory.addActionListener(this::cmbCategoryActionPerformed);
 
         jLabel4.setText("Status");
 
         cmbStatus.setBackground(new java.awt.Color(245, 240, 230));
-        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Low Stock", "In Stock", " " }));
+        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Status", "Low Stock", "In Stock" }));
         cmbStatus.addActionListener(this::cmbStatusActionPerformed);
 
         jLabel5.setText("Sort by:");
@@ -126,10 +154,7 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         tblProducts.setFont(new java.awt.Font("Baskerville Old Face", 0, 12)); // NOI18N
         tblProducts.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+
             },
             new String [] {
                 "ID", "NAME", "CATEGORY", "PRICE", "QTY", "STATUS"
@@ -272,16 +297,7 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
     private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
 
-    String selected = cmbStatus.getSelectedItem().toString();
-
-    if(selected.equals("All Status")) {
-
-        sorter.setRowFilter(null);
-
-    } else {
-
-        sorter.setRowFilter(RowFilter.regexFilter("^" + selected + "$",5));
-    }
+    applyFilters();
 
     }//GEN-LAST:event_cmbStatusActionPerformed
 
@@ -293,8 +309,8 @@ public class InventoryTabPanel extends javax.swing.JPanel {
             case "Name Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(1,javax.swing.SortOrder.DESCENDING)));
             case "Price Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(3,javax.swing.SortOrder.ASCENDING)));
             case "Price Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(3,javax.swing.SortOrder.DESCENDING)));
-            case "Quantity Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(5,javax.swing.SortOrder.ASCENDING)));
-            case "Quantity Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(5,javax.swing.SortOrder.DESCENDING)));
+            case "Quantity Asc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(4,javax.swing.SortOrder.ASCENDING)));
+            case "Quantity Desc" -> sorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(4,javax.swing.SortOrder.DESCENDING)));
             default -> {
             }
         }
@@ -364,12 +380,12 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         Product product;
 
              switch (category) {
-                 case "Raw Ingredients" -> {
+                 case "Raw Ingredient" -> {
                      String unit = javax.swing.JOptionPane.showInputDialog(this,"Unit of Measure:");
                      String expiration = javax.swing.JOptionPane.showInputDialog(this,"Expiration Date (YYYY-MM-DD):");
                      product = new RawIngredient(id,name,price,qty,reorderLevel,supplier,unit,expiration);
                  }
-                 case "Packaging Items" -> {
+                 case "Packaging Item" -> {
                      String dimensions = javax.swing.JOptionPane.showInputDialog(this,"Dimensions:");
                      int piecesPerPack = Integer.parseInt(javax.swing.JOptionPane.showInputDialog(this,"Pieces Per Pack:"));
                      product = new PackagingItems(id,name,price,qty,reorderLevel,supplier,dimensions,piecesPerPack);
@@ -410,6 +426,7 @@ public class InventoryTabPanel extends javax.swing.JPanel {
         cmbStatus.setSelectedIndex(0);
         cmbSort.setSelectedIndex(0);
         tblProducts.clearSelection();
+        sorter.setRowFilter(null);
 
     javax.swing.JOptionPane.showMessageDialog(this,"Filters have been reset.");
 
@@ -456,30 +473,24 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
 
-    String text = txtSearch.getText().trim();
+    applyFilters();
 
-    if(text.isEmpty()) {
-        sorter.setRowFilter(null);
-    } else {
-        sorter.setRowFilter(RowFilter.regexFilter("(?i)" + text,1));
+    String text =
+            txtSearch.getText().trim();
+
+    if(!text.isEmpty()) {
+
+        sorter.setRowFilter(RowFilter.andFilter(java.util.List.of(sorter.getRowFilter(),RowFilter.regexFilter("(?i)" + text,1))));
     }
-     if(tblProducts.getRowCount() == 0) {
-    javax.swing.JOptionPane.showMessageDialog(this,"Product not found.");
     }//GEN-LAST:event_btnSearchActionPerformed
-}
+
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
         btnSearchActionPerformed(evt);
         
     }//GEN-LAST:event_txtSearchActionPerformed
 
     private void cmbCategoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCategoryActionPerformed
-        String selected = cmbCategory.getSelectedItem().toString();
-
-    if(selected.equals("All Categories")) {
-        sorter.setRowFilter(null);
-    } else {
-        sorter.setRowFilter(RowFilter.regexFilter(selected,2));
-    }
+        applyFilters();
 
     }//GEN-LAST:event_cmbCategoryActionPerformed
 
