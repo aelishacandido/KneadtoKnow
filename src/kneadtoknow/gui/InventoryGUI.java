@@ -1,25 +1,32 @@
 package kneadtoknow.gui;
 
+import kneadtoknow.model.User;
+
 public class InventoryGUI extends javax.swing.JFrame {
+    
+    private final User currentUser;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InventoryGUI.class.getName());
 
     /**
      * Creates new form InventoryGUI
+     * @param user
      */
-    public InventoryGUI() {
+    public InventoryGUI(User user) {
     initComponents();
+    
+    this.currentUser = user;
 
     InventoryPanel.setLayout(new java.awt.BorderLayout());
 
-    InventoryPanel.add(new InventoryTabPanel(),java.awt.BorderLayout.CENTER);
+    InventoryPanel.add(new InventoryTabPanel(currentUser),java.awt.BorderLayout.CENTER);
     
     PosPanel.setLayout(new java.awt.BorderLayout());
     PosPanel.add(new POSTabPanel(),java.awt.BorderLayout.CENTER);
     
-    /* ReportsPanel.setLayout(new java.awt.BorderLayout());
+    ReportsPanel.setLayout(new java.awt.BorderLayout());
     ReportsPanel.add(new ReportsTabPanel(),java.awt.BorderLayout.CENTER);
-    */
+    
     HistoryPanel.setLayout(new java.awt.BorderLayout());
     HistoryPanel.add(new HistoryTabPanel(),java.awt.BorderLayout.CENTER);
     
@@ -165,7 +172,8 @@ public class InventoryGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new InventoryGUI().setVisible(true));
+        /* Create and display the form */
+    java.awt.EventQueue.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
