@@ -15,7 +15,8 @@ public class LoginFrame extends javax.swing.JFrame {
 
     private Inventory inventory;
     private final List<User> users;
-
+    
+    
     public LoginFrame() {
         initComponents();
         getContentPane().setBackground(BG_BLUSH);
@@ -50,32 +51,19 @@ public class LoginFrame extends javax.swing.JFrame {
         }
 
         for (User user : users) {
-            if (user.getUsername().equalsIgnoreCase(username) && user.checkPassword(password)) {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Welcome, " + user.getUsername() + "!\n"
-                        + "Role: " + user.getRoleName() + "\n"
-                        + "Can Modify Catalog: " + user.canModifyCatalog(),
-                        "Login Successful",
-                        JOptionPane.INFORMATION_MESSAGE
-                );
+            if (user.getUsername().equalsIgnoreCase(username)&& user.checkPassword(password)) {
 
-                Inventory activeInventory = (this.inventory != null) ? this.inventory : new Inventory();
-                InventoryGUI gui = new InventoryGUI(activeInventory, user);
-                gui.setLocationRelativeTo(null);
-                gui.setVisible(true);
-                this.dispose();
-                return;
-            }
+    JOptionPane.showMessageDialog(this,"Welcome, " + user.getUsername() + "!\n"+ "Role: " + user.getRoleName(),"Login Successful",JOptionPane.INFORMATION_MESSAGE);
+
+    InventoryGUI gui = new InventoryGUI(user);
+
+    gui.setVisible(true);
+
+    dispose();
+
+    return;
         }
-
-        txtPassword.setText("");
-        JOptionPane.showMessageDialog(
-                this,
-                "Invalid username or password. Please try again.",
-                "Authentication Failed",
-                JOptionPane.ERROR_MESSAGE
-        );
+ }
     }
 
     private void handleCancel() {

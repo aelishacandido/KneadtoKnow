@@ -10,33 +10,33 @@ import kneadtoknow.model.BakingTools;
 import kneadtoknow.model.PackagingItems;
 import kneadtoknow.model.Supplier;
 import kneadtoknow.exception.InvalidInputException;
+import kneadtoknow.model.User;
 
 public class InventoryTabPanel extends javax.swing.JPanel {
     
-    private TableRowSorter<DefaultTableModel> sorter;
-    private Inventory inventory;
+    private final TableRowSorter<DefaultTableModel> sorter;
+    private final Inventory inventory;
+    private final User currentUser;
     /**
      * Creates new form InventoryTabPanel
+     * @param user
      */
-    public InventoryTabPanel() {
-        initComponents();
-        
-        DefaultTableModel model =(DefaultTableModel) tblProducts.getModel();
-        
-        inventory = new Inventory();
-        
-        loadProductsToTable();
-        
-        sorter = new TableRowSorter<>(
-        (DefaultTableModel) tblProducts.getModel());
+    public InventoryTabPanel(User user) {
 
-        tblProducts.setRowSorter(sorter);
-        
-    sorter.setComparator(3,(o1, o2) -> Double.compare(Double.parseDouble(o1.toString()),Double.parseDouble(o2.toString())));
+    initComponents();
 
-    sorter.setComparator(4,(o1, o2) -> Integer.compare(Integer.parseInt(o1.toString()),Integer.parseInt(o2.toString())));
-    
-    }
+    this.currentUser = user;
+
+    inventory = new Inventory();
+
+    loadProductsToTable();
+
+    configureAccess();
+
+    sorter = new TableRowSorter<>((DefaultTableModel) tblProducts.getModel());
+
+    tblProducts.setRowSorter(sorter);
+}
     private void applyFilters() {
 
     java.util.List<RowFilter<Object,Object>> filters = new java.util.ArrayList<>();
@@ -60,6 +60,18 @@ public class InventoryTabPanel extends javax.swing.JPanel {
     sorter.setRowFilter(
         RowFilter.andFilter(filters)
     );
+    
+}
+    private void configureAccess() {
+
+    if (!currentUser.canModifyCatalog()) {
+
+        btnAdd.setEnabled(false);
+
+        btnEdit.setEnabled(false);
+
+        btnDelete.setEnabled(false);
+    }
 }
     private void loadProductsToTable() {
 
@@ -324,21 +336,14 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
     if(row >= 0){
 
-        String id =
-            tblProducts.getValueAt(row,0).toString();
+        String id = tblProducts.getValueAt(row,0).toString();
 
         try {
-
             inventory.stockIn(id,1);
-
             loadProductsToTable();
 
         } catch(Exception ex){
-
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    ex.getMessage()
-            );
+            javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage());
         }
     }
     }//GEN-LAST:event_btnStockInActionPerformed
