@@ -33,8 +33,7 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
     configureAccess();
 
-    sorter = new TableRowSorter<>(
-            (DefaultTableModel) tblProducts.getModel());
+    sorter = new TableRowSorter<>((DefaultTableModel) tblProducts.getModel());
 
     tblProducts.setRowSorter(sorter);
 }
@@ -337,21 +336,14 @@ public class InventoryTabPanel extends javax.swing.JPanel {
 
     if(row >= 0){
 
-        String id =
-            tblProducts.getValueAt(row,0).toString();
+        String id = tblProducts.getValueAt(row,0).toString();
 
         try {
-
             inventory.stockIn(id,1);
-
             loadProductsToTable();
 
         } catch(Exception ex){
-
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    ex.getMessage()
-            );
+            javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage());
         }
     }
     }//GEN-LAST:event_btnStockInActionPerformed

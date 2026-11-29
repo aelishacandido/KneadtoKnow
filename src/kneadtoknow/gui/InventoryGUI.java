@@ -1,5 +1,6 @@
 package kneadtoknow.gui;
 
+import kneadtoknow.core.Inventory;
 import kneadtoknow.model.User;
 
 public class InventoryGUI extends javax.swing.JFrame {
@@ -31,7 +32,7 @@ public class InventoryGUI extends javax.swing.JFrame {
     HistoryPanel.add(new HistoryTabPanel(),java.awt.BorderLayout.CENTER);
     
     AnalyticsPanel.setLayout(new java.awt.BorderLayout());
-    AnalyticsPanel.add(new AnalyticsTabPanel(),java.awt.BorderLayout.CENTER);
+    AnalyticsPanel.add(new AnalyticsTabPanel(new Inventory()),java.awt.BorderLayout.CENTER);
     
     setLocationRelativeTo(null);
 
