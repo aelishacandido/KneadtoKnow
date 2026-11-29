@@ -4,39 +4,67 @@ import kneadtoknow.core.Inventory;
 import kneadtoknow.model.User;
 
 public class InventoryGUI extends javax.swing.JFrame {
-    
-    private final User currentUser;
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InventoryGUI.class.getName());
 
-    /**
-     * Creates new form InventoryGUI
-     * @param user
-     */
-    public InventoryGUI(User user) {
-    initComponents();
-    
-    this.currentUser = user;
+    private final Inventory inventory;
+    private User currentUser;
+    private InventoryTabPanel inventoryTabPanel;
+    private ReportsTabPanel reportsTabPanel;
 
-    InventoryPanel.setLayout(new java.awt.BorderLayout());
+    public InventoryGUI() {
+        this(new Inventory(), null);
+    }
 
-    InventoryPanel.add(new InventoryTabPanel(currentUser),java.awt.BorderLayout.CENTER);
-    
-    PosPanel.setLayout(new java.awt.BorderLayout());
-    PosPanel.add(new POSTabPanel(),java.awt.BorderLayout.CENTER);
-    
-    ReportsPanel.setLayout(new java.awt.BorderLayout());
-    ReportsPanel.add(new ReportsTabPanel(),java.awt.BorderLayout.CENTER);
-    
-    HistoryPanel.setLayout(new java.awt.BorderLayout());
-    HistoryPanel.add(new HistoryTabPanel(),java.awt.BorderLayout.CENTER);
-    
-    AnalyticsPanel.setLayout(new java.awt.BorderLayout());
-    AnalyticsPanel.add(new AnalyticsTabPanel(new Inventory()),java.awt.BorderLayout.CENTER);
-    
-    setLocationRelativeTo(null);
+    public InventoryGUI(Inventory inventory) {
+        this(inventory, null);
+    }
 
+    public InventoryGUI(Inventory inventory, User user) {
+        this.inventory = (inventory != null) ? inventory : new Inventory();
+        this.currentUser = user;
+        initComponents();
+        initTabPanels();
+        setLocationRelativeTo(null);
+    }
 
+    public User getCurrentUser() {
+        return currentUser;
+    }
+
+    private void initTabPanels() {
+        InventoryPanel.setLayout(new java.awt.BorderLayout());
+        inventoryTabPanel = new InventoryTabPanel();
+        InventoryPanel.add(inventoryTabPanel, java.awt.BorderLayout.CENTER);
+
+        PosPanel.setLayout(new java.awt.BorderLayout());
+        POSTabPanel posTabPanel = new POSTabPanel();
+        posTabPanel.setInventory(this.inventory);
+        PosPanel.add(posTabPanel, java.awt.BorderLayout.CENTER);
+
+        ReportsPanel.setLayout(new java.awt.BorderLayout());
+        reportsTabPanel = new ReportsTabPanel();
+        reportsTabPanel.setInventory(this.inventory);
+        ReportsPanel.add(reportsTabPanel, java.awt.BorderLayout.CENTER);
+
+        HistoryPanel.setLayout(new java.awt.BorderLayout());
+        HistoryPanel.add(new HistoryTabPanel(), java.awt.BorderLayout.CENTER);
+
+        AnalyticsPanel.setLayout(new java.awt.BorderLayout());
+        AnalyticsPanel.add(new AnalyticsTabPanel(), java.awt.BorderLayout.CENTER);
+
+        jTabbedPane1.addChangeListener(e -> {
+            int selectedIndex = jTabbedPane1.getSelectedIndex();
+            if (selectedIndex >= 0) {
+                String title = jTabbedPane1.getTitleAt(selectedIndex);
+                if ("POS".equals(title)) {
+                    posTabPanel.refreshCatalogTable();
+                } else if ("Reports".equals(title)) {
+                    reportsTabPanel.refreshSuppliers();
+                    reportsTabPanel.refreshSummaryView();
+                }
+            }
+        });
     }
 
     @SuppressWarnings("unchecked")
