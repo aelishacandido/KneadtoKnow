@@ -95,8 +95,9 @@ public class HistoryTabPanel extends javax.swing.JPanel {
         setForeground(new java.awt.Color(234, 215, 194));
         setToolTipText("Undo Last Transaction");
         setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        setMinimumSize(new java.awt.Dimension(525, 23));
         setName("btnUndo"); // NOI18N
-        setPreferredSize(new java.awt.Dimension(525, 23));
+        setPreferredSize(new java.awt.Dimension(900, 500));
 
         txtLabel.setFont(new java.awt.Font("Bookman Old Style", 1, 18)); // NOI18N
         txtLabel.setForeground(new java.awt.Color(114, 92, 63));
@@ -121,9 +122,27 @@ public class HistoryTabPanel extends javax.swing.JPanel {
         jButton1.setPreferredSize(new java.awt.Dimension(109, 22));
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        tblTable.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        tblTable.setBackground(new java.awt.Color(245, 240, 230));
+        tblTable.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        tblTable.setFont(new java.awt.Font("Baskerville Old Face", 0, 12)); // NOI18N
         tblTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -136,6 +155,8 @@ public class HistoryTabPanel extends javax.swing.JPanel {
         tblTable.setGridColor(new java.awt.Color(127, 85, 57));
         tblTable.setName("tblTable"); // NOI18N
         tblTable.setSelectionBackground(new java.awt.Color(102, 168, 134));
+        tblTable.setShowGrid(false);
+        tblTable.setSurrendersFocusOnKeystroke(true);
         jScrollPane1.setViewportView(tblTable);
 
         btnUndo.setBackground(new java.awt.Color(242, 166, 184));
@@ -185,7 +206,7 @@ public class HistoryTabPanel extends javax.swing.JPanel {
                         .addGap(0, 0, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
                 .addGap(196, 196, 196)
-                .addComponent(btnUndo, javax.swing.GroupLayout.DEFAULT_SIZE, 168, Short.MAX_VALUE)
+                .addComponent(btnUndo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(196, 196, 196))
         );
         layout.setVerticalGroup(
@@ -204,10 +225,10 @@ public class HistoryTabPanel extends javax.swing.JPanel {
                             .addComponent(txtSort)
                             .addComponent(cmbSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 194, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnUndo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(28, Short.MAX_VALUE))
+                .addGap(33, 33, 33))
         );
     }// </editor-fold>//GEN-END:initComponents
 
